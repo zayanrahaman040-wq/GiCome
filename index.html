@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiCome - Come Discord, Ma Tuo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0e14;color:white;display:flex;height:100vh;overflow:hidden}
+.servers{width:72px;background:#07090e;display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:10px}
+.srv{width:52px;height:52px;border-radius:50%;background:#1e2330;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
+.srv.active{background:#5865f2;border-radius:16px}
+.srv.logo{background:#5865f2;font-weight:900;font-size:18px}
+.channels{width:260px;background:#11141d;display:flex;flex-direction:column}
+.top{padding:14px;font-weight:900;font-size:18px;border-bottom:1px solid #222}
+.top span{color:#5865f2}
+.ch{padding:8px 12px;color:#b5bac1;cursor:pointer;font-size:14px}
+.ch:hover,.ch.active{background:#1e2330;color:white;border-radius:8px}
+.badge{background:#5865f2;color:white;font-size:10px;padding:2px 6px;border-radius:10px;margin-left:5px}
+.main{flex:1;display:flex;flex-direction:column;background:#15181f}
+.nav{display:flex;gap:10px;padding:12px;background:#10131a;align-items:center}
+.nav button{background:#22263a;color:white;border:0;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:700}
+.nav button.active{background:#5865f2}
+.storage{margin-left:auto;background:#1c2030;padding:8px 12px;border-radius:20px;font-size:12px}
+.bar{width:160px;height:8px;background:#333;border-radius:10px;overflow:hidden;display:inline-block;vertical-align:middle;margin:0 6px}
+.fill{width:12%;height:100%;background:linear-gradient(90deg,#5865f2,#00d4ff)}
+.chat{flex:1;padding:18px;overflow:auto}
+.msg{display:flex;gap:12px;margin-bottom:16px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#5865f2;display:flex;align-items:center;justify-content:center;font-size:20px}
+.input{display:flex;gap:10px;padding:14px}
+.input input{flex:1;background:#1e2330;border:0;padding:14px;border-radius:10px;color:white;outline:none}
+.input button{background:#5865f2;border:0;color:white;padding:0 20px;border-radius:10px;font-weight:900;cursor:pointer}
+.members{width:220px;background:#11141d;padding:14px}
+.m{margin:10px 0;display:flex;gap:8px;align-items:center;font-size:14px}
+.dot{width:10px;height:10px;background:#3ba55d;border-radius:50%}
+.pricing{display:none;padding:20px;overflow:auto}
+.card{background:#1e2330;border-radius:16px;padding:20px;margin:10px 0}
+.card.gimo{border:2px solid #5865f2;background:#1a1e35}
+.price{font-size:32px;font-weight:900;margin:10px 0}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;background:#5865f2;color:white;font-weight:900;cursor:pointer;margin-top:10px}
+.video-grid{display:none;padding:20px;grid-template-columns:1fr 1fr;gap:14px;overflow:auto}
+.vbox{background:#1e2330;border-radius:14px;padding:10px}
+.vthumb{height:120px;background:linear-gradient(135deg,#5865f2,#ff2e88);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:40px}
+</style>
+</head>
+<body>
+
+<div class="servers">
+  <div class="srv logo">GC</div>
+  <div class="srv active">🏔️</div>
+  <div class="srv">🎮</div>
+  <div class="srv">🎬</div>
+  <div class="srv">+</div>
+</div>
+
+<div class="channels">
+  <div class="top">GENOVA RP <span>👑</span></div>
+  <div style="padding:10px">
+    <b>📢 INFORMAZIONI</b>
+    <div class="ch">┌ 🏔️ ⚡ ANNUNCI-MAGGIORI</div>
+    <div class="ch">│ ❄️ ⚡ ANNUNCI-MINORI</div>
+    <div class="ch">│ 🎮 ⚡ ANNUNCI-RP</div>
+    <div class="ch">│ 🔨 ⚡ UPDATE</div>
+    <div class="ch">│ 👀 ⚡ SNEAK-PEEK</div>
+    <div class="ch">│ 🌟 ⚡ EVENTI</div>
+    <div class="ch">│ 🚫 ⚡ BLACKLIST</div>
+    <div class="ch">└ 📄 ⚡ ESITI-BANDI-STAFF</div>
+    <br><b>💬 COMMUNITY</b>
+    <div class="ch active">│ 💬 ⚡ CHAT-GENERALE</div>
+    <div class="ch">│ 👥 ⚡ COMMUNITY</div>
+    <div class="ch">└ 🚀 ⚡ BOOST</div>
+    <br><b>🎙️ VOCALE</b>
+    <div class="ch">│ 🔊 Amici che parlano <span class="badge">3</span></div>
+    <div class="ch">└ 🎮 Sala RP</div>
+  </div>
+  <div style="margin-top:auto;padding:12px;background:#0c0e14;display:flex;gap:10px;align-items:center">
+    <div class="avatar">👑</div><div><b>Tu - Creatore</b><br><small style="color:#3ba55d">● Online - GIMO</small></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="nav">
+    <button class="active" onclick="show('chat')">💬 Chat</button>
+    <button onclick="show('video')">🎬 Video RP</button>
+    <button onclick="show('mod')">📦 Mod Pack</button>
+    <button onclick="show('gimo')">✨ GIMO</button>
+    <div class="storage">💾 10PB+ <div class="bar"><div class="fill"></div></div> 1.2PB usati</div>
+  </div>
+
+  <div id="chat" class="chat">
+    <div class="msg"><div class="avatar">👑</div><div><b>Tu - Creatore 👑</b> <small>oggi</small><br>Benvenuti su GiCome! Qui è tutto nostro 🔥</div></div>
+    <div class="msg"><div class="avatar">🎮</div><div><b>Luca</b><br>Finalmente! Meglio di Discord!</div></div>
+    <div class="msg"><div class="avatar">🎬</div><div><b>Marco</b><br>Quando esce il nuovo Mod Pack?</div></div>
+    <div class="msg"><div class="avatar">👑</div><div><b>Tu - Creatore 👑</b><br>Oggi! Guardate in Mod Pack 📦</div></div>
+  </div>
+
+  <div id="video" class="video-grid">
+    <div class="vbox"><div class="vthumb">▶️</div><b>RP Ep.1 - Rapina a Genova</b><br><small>4K • GIMO</small></div>
+    <div class="vbox"><div class="vthumb">▶️</div><b>RP Ep.2 - Inseguimento</b><br><small>4K • GIMO</small></div>
+    <div class="vbox"><div class="vthumb">▶️</div><b>Clip divertenti RP</b><br><small>HD</small></div>
+    <div class="vbox"><div class="vthumb">▶️</div><b>Live RP di ieri</b><br><small>Full HD</small></div>
+  </div>
+
+  <div id="mod" class="chat" style="display:none">
+    <h2>📦 Mod Pack - Genova RP</h2><br>
+    <div class="card"><b>🔥 Pack Completo V3</b> - 12.4 GB - Versione 3.0<br><button class="btn">⬇ SCARICA ORA</button></div>
+    <div class="card"><b>🚗 Pack Auto RP</b> - 4.2 GB<br><button class="btn">⬇ SCARICA</button></div>
+    <div class="card"><b>👕 Pack Vestiti</b> - 2.1 GB<br><button class="btn">⬇ SCARICA</button></div>
+  </div>
+
+  <div id="gimo" class="pricing">
+    <h1>✨ GIMO - Come Nitro, ma di GiCome</h1><br>
+    <div class="card"><b>FREE</b><div class="price">0€</div>Chat, vocale, video HD<br><button class="btn" style="background:#333">SEI FREE</button></div>
+    <div class="card"><b>GIMO BASIC</b><div class="price">2.40€ / mese</div>✅ Emoji personalizzate<br>✅ Video Full HD<br>✅ Download normale<br>❌ Nessun potenziamento<br><button class="btn">PRENDI BASIC</button></div>
+    <div class="card gimo"><b>🔥 GIMO - HA TUTTO</b><div class="price">9.99€ / mese</div>✅ 5+ Potenziamenti server<br>✅ Upload giganti<br>✅ Video 4K<br>✅ Download super veloce<br>✅ Badge + Banner animato<br>✅ TUTTO sbloccato<br><button class="btn">PRENDI GIMO - 9.99€</button></div>
+  </div>
+
+  <div id="chatInput" class="input">
+    <input id="txt" placeholder="Scrivi in #chat-generale...">
+    <button onclick="send()">INVIA</button>
+  </div>
+</div>
+
+<div class="members">
+  <b>👑 CREATORE - 1</b><div class="m"><span class="dot"></span> Tu - Creatore 👑</div>
+  <br><b>🟢 ONLINE - 3</b>
+  <div class="m"><span class="dot"></span> Luca - GIMO</div>
+  <div class="m"><span class="dot"></span> Marco</div>
+  <div class="m"><span class="dot"></span> Sofia - GIMO BASIC</div>
+</div>
+
+<script>
+function show(id){
+  document.getElementById('chat').style.display=id=='chat'?'block':'none';
+  document.getElementById('video').style.display=id=='video'?'grid':'none';
+  document.getElementById('mod').style.display=id=='mod'?'block':'none';
+  document.getElementById('gimo').style.display=id=='gimo'?'block':'none';
+  document.getElementById('chatInput').style.display=id=='chat'?'flex':'none';
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+function send(){
+  let t=document.getElementById('txt').value; if(!t) return;
+  let d=document.createElement('div'); d.className='msg';
+  d.innerHTML='<div class="avatar">👑</div><div><b>Tu - Creatore 👑</b><br>'+t+'</div>';
+  document.getElementById('chat').appendChild(d);
+  document.getElementById('txt').value='';
+}
+</script>
+</body>
+       </html>
